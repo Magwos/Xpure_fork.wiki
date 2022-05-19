@@ -2,19 +2,38 @@
 
 Xpure is a library performing spin masks, coupling matrix, pseudo-spectra and purified pseudo-spectra computations. It can perform those computations separately on different bins, as described in [Grain et al (2009)](https://arxiv.org/abs/0903.2350). It is also able to apodize maps.
 
-In order to compute spin masks, two approach can be used with Xpure :
-* mask apodization: apodize a binary mask with a given radius + compute 1st and 2nd derivative of apodized mask
-* Optimized: mask spins optimization within ell binning (which can be later used to compute coupling matrix and pseudo-spectra within those same ell binning, from
+In order to compute pseudo-spectra, the following procedure can be applied :
+* mask apodization: apodize a binary mask with a given radius + compute 1st and 2nd derivative of apodized mask, using the routine `apodizemask`
+* spin masks : mask spins optimization within ell binning (which can be later used to compute coupling matrix and pseudo-spectra within those same ell binning), using `scalar2spin` or `optimalmasks_PCG`
+* coupling matrices : construct Mll matrices for all spins masks, using `xpure_create_mll`
+* spectra estimation : computes spectra from cl model or data maps (depending of what is given in argument) using the `xpure` routine
 
-Then:
-* construct Mll matrices for all spins masks
-* spectra estimation : computes spectra from data maps given in argument
-* spectra simulation : generate simulations if cl model given in argument
 
-Xpure also takes a 'mode' argument :
+Xpure also takes a 'mode' argument (for `xpure_create_mll` and `xpure`) :
 * 0 : standard pCl (Xpol)
 * 1 : Pure speudo (pure E and pure B)
-* 2  : hybride (standard E, pure B)
+* 2  : hybrid (standard E, pure B)
+
+# Note for utilisation 
+
+Except if specified otherwise, Xpure works with fits files associated with certain conventions :
+* Matrices are recorded and used in one dimension, using C-like order, with the column axis index changing fastest than the line axis index
+* If not specified, maps will be assumed to be in ring ordering
+* All fits files are assumed to be in the following order : header as the first element of the file, then data as the second element of the file. This ordering is automatically done for the maps by healpy with the `write_map` function
+
+
+
+
+# Compilation
+
+The compilation of Xpure can be done by renaming one of the `makefile_*` file (with * being possibly "cori", "edison", "hopper", "magique3" or "ulysses" depending on the machine used) into `makefile`, then using the command `make` in the directory containing the `makefile` and the `*.c* and `*.h` files.
+
+It can also be done by running the waf file of the directory, following the installation procedures of the `README.md` file.
+
+If one is willing to build or update a makefile, the library [s2hat](https://apc.u-paris.fr/APC_CS/Recherche/Adamis/MIDAS09/software/s2hat/s2hat/docs/S2HATdocs.html) (and [pures 2hat](https://apc.u-paris.fr/APC_CS/Recherche/Adamis/MIDAS09/software/pures2hat/pureS2HAT.html) which is installed with the latter) is needed, in addition to Healpix, CFITSIO (not supported by NERSC anymore), FFTW and SPRNG.
+
+Binary files will then be created in a newly created directory `build`, within the Xpure main directory.
+
 
 # Routines details
 
@@ -36,17 +55,18 @@ call
 The binary `scalar2spin` takes in argument a parameter file that contains :
 
     nside = healpix resolution
-    lmax = maximum multipole (should not exceed 2*Nside)
-    maskBinary =   same input.fits as for 'myapodizemask' 
-    window_spin0 = output.fits of 'myapodizemask'
-    inverseNoise = inverse noise weighting
+    lmax = maximum multipole
+    maskBinary = binary mask or same input.fits as for 'myapodizemask' 
+    window_spin0 = apodized mask or output.fits of 'myapodizemask'
+    inverseNoise = inverse noise weighting for each pixel of the map, of size (12*nside^2)
     output_spin0 = path/to/mask_spin0
     output_spin1 = path/to/mask_spin1 
     output_spin2 = path/to/mask_spin2
  
-call ex : 
+An example call of the routine could be, if the parameters described above are in a file named `param_spin.par` : 
     scalar2spin param_spin.par
 
+The output files will be fits files
 
 ## Optimization
 The binary `optimalmasks_PCG` takes in arguments:
