@@ -1,10 +1,10 @@
 # Introduction
 
-Xpure is a library performing spin masks, coupling matrix, pseudo-spectra and purified pseudo-spectra computations. It can perform those computations separately on different bins, as described in [Grain et al (2009)][https://arxiv.org/abs/0903.2350]. It is also able to apodize maps.
+Xpure is a library performing spin masks, coupling matrix, pseudo-spectra and purified pseudo-spectra computations. It can perform those computations separately on different bins, as described in [Grain et al (2009)](https://arxiv.org/abs/0903.2350). It is also able to apodize maps.
 
-To compute spin masks:
-*  mask apodization: apodize a binary mask with a given radius + compute 1st and 2nd derivative of apodized mask
-* Optimized: mask spins optimization within ell binning
+In order to compute spin masks, two approach can be used with Xpure :
+* mask apodization: apodize a binary mask with a given radius + compute 1st and 2nd derivative of apodized mask
+* Optimized: mask spins optimization within ell binning (which can be later used to compute coupling matrix and pseudo-spectra within those same ell binning, from
 
 Then:
 * construct Mll matrices for all spins masks
