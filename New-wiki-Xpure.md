@@ -223,7 +223,9 @@ Finally, the output must be given by :
 The `pseudofile` spectra correspond to spectra obtained before decoupling (before the inversion of the mixing matrix), while the `cellfile` spectra correspond to spectra after decoupling.
 
 ** The returned spectra will have the following ending added :** `_mask${i}_${j}_${k}.fits`
-The `${i}` corresponds to the number of bin as before, while `${j}` and `${k}` both correspond to the number of the map among the ones provided (which will be `0` for both if only one map is provided).
+The `${i}` corresponds to the number of bin as before, except for the file `_mask0_` which contain the resulting spectra combining all bins, while `${j}` and `${k}` both correspond to the number of the map among the ones provided (which will be `0` for both if only one map is provided).
+
+The routine `xpure` will indeed create new coupling matrix, with each column corresponding to the differents bins considered, and combine as well the spectra such that the part of the raw spectra corresponds to each bins 
 
 To run this routine, one may call :
 
